@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ops-glass — sample dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0b1220;
+      --bg1: #121a2b;
+      --ink: #e8eef8;
+      --muted: #9aa8c0;
+      --line: rgba(232, 238, 248, 0.12);
+      --glass: rgba(18, 28, 48, 0.55);
+      --glass-border: rgba(180, 210, 255, 0.18);
+      --accent: #5eead4;
+      --up: #34d399;
+      --down: #f87171;
+      --warn: #fbbf24;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --font: "DM Sans", ui-sans-serif, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 12% -10%, rgba(94, 234, 212, 0.18), transparent 55%),
+        radial-gradient(900px 600px at 88% 8%, rgba(96, 165, 250, 0.16), transparent 50%),
+        radial-gradient(700px 500px at 50% 110%, rgba(167, 139, 250, 0.1), transparent 45%),
+        linear-gradient(165deg, var(--bg0), var(--bg1));
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0 3rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      animation: rise 0.7s ease both;
+    }
+
+    .brand {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warn);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      animation: rise 0.7s ease 0.08s both;
+    }
+
+    .badge::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--warn);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.15);
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi {
+      padding: 1rem 1.1rem;
+      animation: rise 0.75s ease both;
+    }
+    .kpi:nth-child(1) { animation-delay: 0.1s; }
+    .kpi:nth-child(2) { animation-delay: 0.16s; }
+    .kpi:nth-child(3) { animation-delay: 0.22s; }
+    .kpi:nth-child(4) { animation-delay: 0.28s; }
+
+    .kpi .label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.45rem;
+    }
+
+    .kpi .value {
+      font-family: var(--mono);
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+    .kpi .value.up { color: var(--up); }
+    .kpi .value.down { color: var(--down); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1rem;
+    }
+
+    section.panel {
+      padding: 1.1rem 1.2rem 1.25rem;
+      animation: rise 0.8s ease 0.3s both;
+    }
+
+    section.panel h2 {
+      margin: 0 0 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    td.mono, .mono { font-family: var(--mono); font-size: 0.84rem; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+
+    .feed {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.7rem;
+    }
+    .feed li {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      font-size: 0.88rem;
+      color: #d5deee;
+    }
+    .feed time {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      animation: rise 0.8s ease 0.4s both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>ops-glass</h1>
+        <p>Dashboard ops memecoin — snapshot figé</p>
+      </div>
+      <div class="badge" id="modeBadge">sample / pas live trading</div>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid">
+      <section class="panel glass">
+        <h2>Positions ouvertes (sample)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Entry</th>
+              <th>Mark</th>
+              <th>PnL</th>
+              <th>Liq</th>
+              <th>Âge</th>
+            </tr>
+          </thead>
+          <tbody id="positions"></tbody>
+        </table>
+      </section>
+
+      <section class="panel glass">
+        <h2>Feed (sample)</h2>
+        <ul class="feed" id="feed"></ul>
+      </section>
+    </div>
+
+    <footer id="footer">Chargement des données sample…</footer>
+  </div>
+
+  <script>
+    function toneClass(tone) {
+      if (tone === "up") return "up";
+      if (tone === "down") return "down";
+      return "";
+    }
+
+    function fmtPct(n) {
+      const sign = n > 0 ? "+" : "";
+      return sign + n + "%";
+    }
+
+    async function load() {
+      const res = await fetch("./api/live.json", { cache: "no-store" });
+      const data = await res.json();
+
+      document.getElementById("modeBadge").textContent =
+        data.label || "sample / pas live trading";
+
+      const kpis = document.getElementById("kpis");
+      kpis.innerHTML = (data.kpis || []).map((k) => `
+        <article class="kpi glass">
+          <div class="label">${k.label}</div>
+          <div class="value ${toneClass(k.tone)}">${k.value}${k.unit ? " " + k.unit : ""}</div>
+        </article>
+      `).join("");
+
+      const body = document.getElementById("positions");
+      body.innerHTML = (data.positions || []).map((p) => `
+        <tr>
+          <td>
+            <strong>${p.symbol}</strong>
+            <div class="mono" style="color:var(--muted)">${p.mint_short}</div>
+          </td>
+          <td class="mono">${p.entry_usd}</td>
+          <td class="mono">${p.mark_usd}</td>
+          <td class="mono ${p.pnl_pct >= 0 ? "up" : "down"}">${fmtPct(p.pnl_pct)}</td>
+          <td class="mono">${p.liq_usd}</td>
+          <td class="mono">${p.age_min}m</td>
+        </tr>
+      `).join("");
+
+      const feed = document.getElementById("feed");
+      feed.innerHTML = (data.feed || []).map((f) => `
+        <li><time>${f.t}</time><span>${f.msg}</span></li>
+      `).join("");
+
+      document.getElementById("footer").textContent =
+        (data.disclaimer || "Sample only.") +
+        " · généré " + (data.generated_at || "—") +
+        " · bankroll démo " + (data.bankroll?.demo_usd ?? "—") + " USD";
+    }
+
+    load().catch((err) => {
+      document.getElementById("footer").textContent =
+        "Impossible de charger api/live.json — " + err.message;
+    });
+  </script>
+</body>
+</html>
