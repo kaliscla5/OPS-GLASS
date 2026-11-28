@@ -1,322 +1,300 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ops-glass — sample dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg0: #0b1220;
-      --bg1: #121a2b;
-      --ink: #e8eef8;
-      --muted: #9aa8c0;
-      --line: rgba(232, 238, 248, 0.12);
-      --glass: rgba(18, 28, 48, 0.55);
-      --glass-border: rgba(180, 210, 255, 0.18);
-      --accent: #5eead4;
-      --up: #34d399;
-      --down: #f87171;
-      --warn: #fbbf24;
-      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-      --radius: 18px;
-      --font: "DM Sans", ui-sans-serif, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      font-family: var(--font);
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 700px at 12% -10%, rgba(94, 234, 212, 0.18), transparent 55%),
-        radial-gradient(900px 600px at 88% 8%, rgba(96, 165, 250, 0.16), transparent 50%),
-        radial-gradient(700px 500px at 50% 110%, rgba(167, 139, 250, 0.1), transparent 45%),
-        linear-gradient(165deg, var(--bg0), var(--bg1));
-      min-height: 100vh;
-    }
-
-    .wrap {
-      width: min(1100px, calc(100% - 2rem));
-      margin: 0 auto;
-      padding: 1.5rem 0 3rem;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      animation: rise 0.7s ease both;
-    }
-
-    .brand {
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      letter-spacing: -0.03em;
-      font-weight: 700;
-    }
-
-    .brand p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      background: rgba(251, 191, 36, 0.12);
-      color: var(--warn);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      animation: rise 0.7s ease 0.08s both;
-    }
-
-    .badge::before {
-      content: "";
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-      background: var(--warn);
-      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.15);
-    }
-
-    .glass {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
-
-    .kpi {
-      padding: 1rem 1.1rem;
-      animation: rise 0.75s ease both;
-    }
-    .kpi:nth-child(1) { animation-delay: 0.1s; }
-    .kpi:nth-child(2) { animation-delay: 0.16s; }
-    .kpi:nth-child(3) { animation-delay: 0.22s; }
-    .kpi:nth-child(4) { animation-delay: 0.28s; }
-
-    .kpi .label {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.45rem;
-    }
-
-    .kpi .value {
-      font-family: var(--mono);
-      font-size: 1.45rem;
-      font-weight: 500;
-    }
-    .kpi .value.up { color: var(--up); }
-    .kpi .value.down { color: var(--down); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 1rem;
-    }
-
-    section.panel {
-      padding: 1.1rem 1.2rem 1.25rem;
-      animation: rise 0.8s ease 0.3s both;
-    }
-
-    section.panel h2 {
-      margin: 0 0 0.9rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 0.65rem 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-    th {
-      color: var(--muted);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
-    }
-    td.mono, .mono { font-family: var(--mono); font-size: 0.84rem; }
-    .up { color: var(--up); }
-    .down { color: var(--down); }
-
-    .feed {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.7rem;
-    }
-    .feed li {
-      display: grid;
-      grid-template-columns: 3.2rem 1fr;
-      gap: 0.65rem;
-      align-items: start;
-      font-size: 0.88rem;
-      color: #d5deee;
-    }
-    .feed time {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    footer {
-      margin-top: 1.25rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-align: center;
-      animation: rise 0.8s ease 0.4s both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 860px) {
-      .kpis { grid-template-columns: 1fr 1fr; }
-      .grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .kpis { grid-template-columns: 1fr; }
-    }
-  </style>
+<title>Bot memecoin</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c0f12;
+    --panel: rgba(20, 28, 34, 0.55);
+    --line: rgba(255, 255, 255, 0.14);
+    --txt: #e8eef2;
+    --muted: #9aadb8;
+    --teal: #3dba9c;
+    --amber: #d4a24a;
+    --rose: #e07a7a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--txt);
+    background:
+      radial-gradient(90% 55% at 10% -5%, rgba(61, 186, 156, 0.22), transparent 55%),
+      radial-gradient(70% 45% at 100% 0%, rgba(91, 143, 217, 0.16), transparent 50%),
+      var(--bg);
+  }
+  main { width: min(100%, 520px); margin: 0 auto; padding: 14px 12px 32px; }
+  @media (min-width: 900px) { main { width: min(100%, 920px); } }
+  h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+  .sub { margin: 4px 0 12px; color: var(--muted); font-size: 0.92rem; }
+  .glass {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .ops-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .ops-brand { font-size: 0.95rem; font-weight: 600; }
+  .ops-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    background: rgba(12, 18, 22, 0.45);
+  }
+  .ops-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px rgba(61, 186, 156, 0.55);
+  }
+  .ops-dot.warn { background: var(--amber); box-shadow: 0 0 8px rgba(212, 162, 74, 0.5); }
+  .grok-banner {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: grid;
+    gap: 4px;
+  }
+  .grok-banner strong { font-weight: 600; }
+  .grok-banner .muted { color: var(--muted); font-size: 0.85rem; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .chip {
+    padding: 5px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(12, 18, 22, 0.4);
+    color: var(--muted);
+    font-size: 0.78rem;
+    backdrop-filter: blur(10px);
+  }
+  .chip b { color: var(--txt); font-weight: 600; }
+  .hub-flow {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (min-width: 900px) {
+    .hub-flow { grid-template-columns: 1fr 1.15fr 1fr; align-items: stretch; }
+  }
+  .hub-col { display: grid; gap: 8px; }
+  .hub-card { padding: 10px 12px; }
+  .hub-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hub-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+  .hub-card li { font-size: 0.88rem; }
+  .hub-core {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 16px 12px;
+    min-height: 132px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(61, 186, 156, 0.18), transparent 62%),
+      var(--panel);
+  }
+  .hub-ring {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid rgba(61, 186, 156, 0.45);
+    display: grid; place-items: center;
+    margin-bottom: 8px;
+    background: rgba(12, 18, 22, 0.35);
+    box-shadow: 0 0 0 8px rgba(61, 186, 156, 0.08);
+    font-weight: 650;
+  }
+  .hub-core strong { display: block; font-size: 1rem; font-weight: 600; }
+  .hub-core span { color: var(--muted); font-size: 0.78rem; }
+  .hero { padding: 16px 14px; margin-bottom: 10px; }
+  .hero span, .stat span { display: block; color: var(--muted); font-size: 0.88rem; }
+  .hero b { display: block; margin-top: 4px; font-size: 2.35rem; letter-spacing: -0.03em; line-height: 1.05; font-weight: 650; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid > .stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 8px) / 2);
+    justify-self: center;
+  }
+  .stat { padding: 12px 12px 10px; min-height: 84px; }
+  .stat b { display: block; margin-top: 5px; font-size: 1.28rem; line-height: 1.15; word-break: break-word; font-weight: 650; }
+  .pos { color: #9ce8c2; }
+  .neg { color: #ffb4b4; }
+  h2 { margin: 16px 2px 8px; font-size: 0.98rem; font-weight: 600; }
+  .pair { display: block; padding: 11px 12px; margin: 0 0 8px; text-decoration: none; color: inherit; }
+  .pair-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .pair strong { font-size: 1.05rem; }
+  .pair small { display: block; margin-top: 4px; color: var(--muted); }
+  .ok { color: #9ce8c2; font-weight: 650; }
+  .no { color: #ffb4b4; font-weight: 650; }
+  .note { padding: 11px 12px; color: var(--txt); font-size: 0.92rem; }
+  .ops-log {
+    padding: 10px 12px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: #a8bbc6;
+    max-height: 220px;
+    overflow: auto;
+    background: rgba(8, 11, 14, 0.55);
+  }
+  .ops-log small { display: block; color: inherit; margin: 0; }
+  button {
+    width: 100%;
+    margin: 12px 0 6px;
+    padding: 14px 12px;
+    border: 0;
+    border-radius: 14px;
+    background: #c94b58;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+  }
+  .x { margin: 12px 0 0; }
+  .more-ai { margin-top: 8px; }
+  .more-ai > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(20, 28, 34, 0.4);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .more-ai > summary::-webkit-details-marker { display: none; }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>ops-glass</h1>
-        <p>Dashboard ops memecoin — snapshot figé</p>
-      </div>
-      <div class="badge" id="modeBadge">sample / pas live trading</div>
-    </header>
+<main>
+<header class='glass ops-top'><div class='ops-brand'>Démo</div><span class='ops-pill' id='live-label'><span class='ops-dot warn' aria-hidden='true'></span>PAPER live · pas réel</span></header><section class='glass grok-banner'><strong>Grok · shadow</strong><span class='muted'>ok · 80 cases · SHORT_CAPABLE · 0 ordre · REAL_ORDERS=no · Phase 9 off</span></section><p class='sub'>Chiffres PAPER depuis <code>api/live.json</code> (demo_state PC). Pas d’ordres réels.</p><p class='sub' id='live-tick'>Live ~1,5 s · api/live.json</p><div class='chips' aria-label='Entrées'><span class='chip'><b>Gecko</b> Pump.fun</span><span class='chip'><b>State</b> demo_state</span><span class='chip'><b>Scoreur</b> dual paper</span><span class='chip'><b>Grok</b> superviseur</span><span class='chip'><b>Flags</b> EDGE</span></div><div class='hub-flow' aria-label='Pipeline'><div class='hub-col'><article class='glass hub-card'><h3>Detect</h3><ul><li>Âge ≤ 25 min</li><li>Liq filtrée</li><li>Gecko cycle</li></ul></article><article class='glass hub-card'><h3>Shadow / Grok</h3><ul><li>p rang · obs only</li><li>Antipump soft</li><li>Watchlist ≠ achat</li></ul></article></div><section class='glass hub-core'><div class='hub-ring'>IA</div><strong>Intelligence</strong><span>score → gate → sizing 10/22<br>Grok ne signe aucun ordre</span></section><div class='hub-col'><article class='glass hub-card'><h3>Entry / sizing</h3><ul><li>10 USD base</li><li>22 USD si p haut</li><li>Max ouverts inchangé</li></ul></article><article class='glass hub-card'><h3>Risk / exit</h3><ul><li>Stop −35 %</li><li>Trail +40 / −22</li><li>Refuse dev &gt; 30 %</li></ul></article></div></div><section class='glass hero'><span>Capital disponible</span><b id='live-cap'>403.46 USD</b><p class='sub' id='live-sol'>5.5958 SOL</p></section><div class='grid'><section class='glass stat'><span>SOL</span><b id='live-sol-n'>5.5958</b></section><section class='glass stat'><span>Dépenses cumulées</span><b id='live-spent'>1 082 USD (sans plafond)</b></section><section class='glass stat'><span>Exposition ouverte</span><b id='live-exposure'>20.00 USD</b></section><section class='glass stat'><span>Capacité d'achat restante</span><b id='live-remain'>illimité</b></section><section class='glass stat'><span>PnL ouvert</span><b id='live-pnl' class='pos'>+9.03 USD</b></section><section class='glass stat'><span>Positions</span><b id='live-npos'>2</b></section><section class='glass stat'><span>Fermés</span><b id='live-nclosed'>99</b></section></div><p class='glass note'>Nouveaux achats : ouverts (capacité restante illimitée).</p><form method='post' action='/fermer' onsubmit="return confirm('Fermer toutes les positions ? Le SOL reste.');"><button type='submit'>Fermer toutes les positions</button></form><p class='sub'>Le Solana n'est pas vendu. Seuls les memecoins ouverts repartent en SOL.</p><h2>Positions</h2><div id='live-positions'><article class='glass pair'><div class='pair-top'><strong>Pinky</strong><span class='pos'>+6.67 USD</span></div><small>mise 10 USD · entrée 1.6576748577411902e-05 · IA p=0.402</small></article><article class='glass pair'><div class='pair-top'><strong>dihscount</strong><span class='pos'>+2.36 USD</span></div><small>mise 10 USD · entrée 8.113816313254865e-06 · IA p=0.3967</small></article></div><h2>Fermés</h2><div id='live-closed'><article class='glass pair'><div class='pair-top'><strong>史克螂</strong><span>stop</span></div><small>mise 10 USD</small></article><article class='glass pair'><div class='pair-top'><strong>Crema</strong><span>stop</span></div><small>mise 10 USD</small></article><article class='glass pair'><div class='pair-top'><strong>Datacat</strong><span>stop</span></div><small>mise 10 USD</small></article><article class='glass pair'><div class='pair-top'><strong>WINCULT</strong><span>profit</span></div><small>mise 10 USD</small></article><article class='glass pair'><div class='pair-top'><strong>Sol</strong><span>profit</span></div><small>mise 10 USD</small></article><article class='glass pair'><div class='pair-top'><strong>Voyager</strong><span>midhold_dust</span></div><small>mise 10 USD</small></article><article class='glass pair'><div class='pair-top'><strong>rice</strong><span>midhold_dust</span></div><small>mise 10 USD</small></article><article class='glass pair'><div class='pair-top'><strong>WINTER</strong><span>repli</span></div><small>mise 10 USD</small></article></div><h2>Journal</h2><article class='glass ops-log' id='live-journal'><small>Scan: gecko new_pools page 1: HTTP 429</small><small>Scan: Pump.fun vus: 0, paires gardées: 0</small><small>Solde du compte: 5.7343 SOL (412.64 USD). Réserve de frais 0.05 SOL.</small><small>Coins pump.fun gardés: 0.</small><small>Symbiose IA: 0/0 paper (0×mise22).</small><small>Aucun memecoin pump.fun gardé pour une mise.</small><small>Cycle démo 2</small><small>Solde du compte: 5.7343 SOL (412.64 USD). Réserve de frais 0.05 SOL.</small></article><details class='more-ai'><summary>Labs IA (scores, collecte, phases)</summary><h2>Statistiques d'entrée</h2><p class='sub'>Observation only — ne pilote pas les achats. Rapport : logs/entry_stats_report.md</p><div class='grid'><section class='glass stat'><span>Detects (mints)</span><b>70</b></section><section class='glass stat'><span>Closed exploitables</span><b>6</b></section><section class='glass stat'><span>Win rate closed</span><b>17 %</b></section><section class='glass stat'><span>PnL net closed</span><b>−23.26 USD</b></section><section class='glass stat'><span>Multiple SOL moy.</span><b>x0.53</b></section><section class='glass stat'><span>Closed + score liés</span><b>2</b></section></div><article class='glass pair'><div class='pair-top'><strong>Score &lt;50</strong><span>6 tokens</span></div><small>achats 0 · closed liés 0</small></article><article class='glass pair'><div class='pair-top'><strong>Score 50-69</strong><span>46 tokens</span></div><small>achats 5 · closed liés 2</small></article><article class='glass pair'><div class='pair-top'><strong>Score 70-84</strong><span>18 tokens</span></div><small>achats 0 · closed liés 0</small></article><article class='glass pair'><div class='pair-top'><strong>Score &gt;=85</strong><span>0 tokens</span></div><small>achats 0 · closed liés 0</small></article><h2>Collecte d'observation</h2><p class='sub'>Historique append-only (obs_events.jsonl). Ne pilote pas le trading. Follow-ups refusés via Gecko en arrière-plan.</p><div class='grid'><section class='glass stat'><span>Mints observés</span><b>4246</b></section><section class='glass stat'><span>Détections</span><b>7467</b></section><section class='glass stat'><span>Achetés (log)</span><b>138</b></section><section class='glass stat'><span>Refusés (log)</span><b>4125</b></section><section class='glass stat'><span>Évol. moy. 1 min</span><b>+15.1 %</b></section><section class='glass stat'><span>Évol. moy. 5 min</span><b>+1145.7 %</b></section><section class='glass stat'><span>Évol. moy. 15 min</span><b>+229.4 %</b></section><section class='glass stat'><span>Évol. moy. 30 min</span><b>+3480.0 %</b></section><section class='glass stat'><span>Follow-ups pending</span><b>37</b></section></div><article class='glass pair'><div class='pair-top'><strong>Collecte score &lt;50</strong><span>580 obs</span></div><small>achetés 0 · refusés 273</small></article><article class='glass pair'><div class='pair-top'><strong>Collecte score 50-69</strong><span>5042 obs</span></div><small>achetés 50 · refusés 2592</small></article><article class='glass pair'><div class='pair-top'><strong>Collecte score 70-84</strong><span>1832 obs</span></div><small>achetés 85 · refusés 811</small></article><article class='glass pair'><div class='pair-top'><strong>Collecte score &gt;=85</strong><span>11 obs</span></div><small>achetés 3 · refusés 1</small></article><h2>QUALITÉ DE COLLECTE — BOT MEMECOIN</h2><p class='sub'>Fenêtre glissante 30 min (fallback 15 min). Strictement informatif — aucun bouton trading, aucune influence sur achats/ventes. Source : logs/obs_quality_latest.json.</p><article class='glass pair'><strong class='ok'>Collecte stable</strong><small>Indicateur lecture seule — n'influence pas les achats/ventes.</small></article><div class='grid'><section class='glass stat'><span>Mesures exactes (fenêtre)</span><b>72</b></section><section class='glass stat'><span>Jobs en attente</span><b>33</b></section><section class='glass stat'><span>Abandonnés (fenêtre)</span><b>22</b></section><section class='glass stat'><span>Retard médian (P50 horizons)</span><b>184.292s</b></section></div><article class='glass pair'><div class='pair-top'><strong>Horizon 1m</strong><span>exec 34</span></div><small>exact 31 · late 0 · very_late 0 · pending 0</small><small>succès exact 91.2 % · P50 retard 23.692s · stale 0 · miss_ref 0</small></article><article class='glass pair'><div class='pair-top'><strong>Horizon 5m</strong><span>exec 30</span></div><small>exact 30 · late 0 · very_late 0 · pending 4</small><small>succès exact 100.0 % · P50 retard -9.942s · stale 0 · miss_ref 0</small></article><article class='glass pair'><div class='pair-top'><strong>Horizon 15m</strong><span>exec 13</span></div><small>exact 7 · late 0 · very_late 0 · pending 11</small><small>succès exact 53.8 % · P50 retard 184.292s · stale 0 · miss_ref 0</small></article><article class='glass pair'><div class='pair-top'><strong>Horizon 30m</strong><span>exec 17</span></div><small>exact 4 · late 0 · very_late 0 · pending 18</small><small>succès exact 23.5 % · P50 retard 362.624s · stale 0 · miss_ref 0</small></article><h3>Dernières erreurs HTTP</h3><article class='glass pair'><strong class='no'>HTTP http_429</strong><small>5GDS5H6bhfUbXuMT1Q4CChegk1cj7h176SQxPMMxpump · offset 60</small></article><article class='glass pair'><strong class='no'>HTTP http_429</strong><small>277wtDiUe1z9Bf73fML5fMayTLtfbfzxbfWcV2AX86fz · offset 1800</small></article><article class='glass pair'><strong class='no'>HTTP http_429</strong><small>vV7n9RrJvSafxWJXnMTocFhecgG6JFHesTj691Upump · offset 1800</small></article><h2>INTELLIGENCE MEMECOIN — SCORING</h2><p class='sub'>Heuristique informative (potential / risk). Non prédictive, non preuve de rentabilité. Rafraîchissement auto via meta refresh. Aucun ordre, aucun impact sur achats/ventes. Algo scoring_v1.</p><div class='grid'><section class='glass stat'><span>Analysés</span><b>359</b></section><section class='glass stat'><span>Top</span><b>6</b></section><section class='glass stat'><span>Surveillance</span><b>291</b></section><section class='glass stat'><span>Risque élevé</span><b>62</b></section><section class='glass stat'><span>Insuffisant</span><b>0</b></section><section class='glass stat'><span>Dernière analyse</span><b>02:30:21</b></section></div><h3>Top opportunités</h3><article class='glass pair'><div class='pair-top'><strong>Crema</strong><span>P 81.6 · R 17.1</span></div><small>fresh fresh · detect 02:21:24</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : TOP OPPORTUNITÉS. Potentiel 81.6/100, risque 17.1/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>LPI</strong><span>P 65.6 · R 24.1</span></div><small>fresh fresh · detect 02:24:52</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : TOP OPPORTUNITÉS. Potentiel 65.6/100, risque 24.1/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>CHOMPHU</strong><span>P 64.6 · R 36.7</span></div><small>fresh fresh · detect 02:22:22</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : TOP OPPORTUNITÉS. Potentiel 64.6/100, risque 36.7/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>Pete</strong><span>P 64.6 · R 26.2</span></div><small>fresh fresh · detect 02:27:18</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : TOP OPPORTUNITÉS. Potentiel 64.6/100, risque 26.2/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>Crema</strong><span>P 63.4 · R 20.9</span></div><small>fresh fresh · detect 02:23:06</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : TOP OPPORTUNITÉS. Potentiel 63.4/100, risque 20.9/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>GTAVI</strong><span>P 63.1 · R 28.9</span></div><small>fresh fresh · detect 02:27:30</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : TOP OPPORTUNITÉS. Potentiel 63.1/100, risque 28.9/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><h3>À surveiller</h3><article class='glass pair'><div class='pair-top'><strong>ARTCOIN</strong><span>P 61.9 · R 32.3</span></div><small>fresh fresh · detect 02:27:22</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 61.9/100, risque 32.3/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>ClipFi</strong><span>P 61.4 · R 32.9</span></div><small>fresh aging · detect 01:59:41</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 61.4/100, risque 32.9/100 (risque faible). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>Aurora</strong><span>P 61.2 · R 29.6</span></div><small>fresh aging · detect 01:47:07</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 61.2/100, risque 29.6/100 (risque faible). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>MAX</strong><span>P 59.5 · R 32.2</span></div><small>fresh aging · detect 01:44:17</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 59.5/100, risque 32.2/100 (risque faible). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>Datacat</strong><span>P 58.8 · R 27.5</span></div><small>fresh aging · detect 01:47:12</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 58.8/100, risque 27.5/100 (risque faible). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>Datacat</strong><span>P 58.1 · R 28.6</span></div><small>fresh aging · detect 01:52:48</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 58.1/100, risque 28.6/100 (risque faible). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>Claude AI</strong><span>P 58.0 · R 32.1</span></div><small>fresh aging · detect 01:48:36</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 58.0/100, risque 32.1/100 (risque faible). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>GrenCAT</strong><span>P 57.7 · R 33.8</span></div><small>fresh fresh · detect 02:21:33</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : À SURVEILLER. Potentiel 57.7/100, risque 33.8/100 (risque faible). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><h3>Risque élevé</h3><article class='glass pair'><div class='pair-top'><strong>Mota</strong><span>P 23.0 · R 73.7</span></div><small>fresh aging · detect 01:49:21</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 23.0/100, risque 73.7/100 (risque élevé). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>SCRVAN</strong><span>P 24.1 · R 73.3</span></div><small>fresh aging · detect 01:46:10</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 24.1/100, risque 73.3/100 (risque élevé). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>DOOB</strong><span>P 22.9 · R 72.5</span></div><small>fresh aging · detect 01:53:24</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 22.9/100, risque 72.5/100 (risque élevé). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>5x Money</strong><span>P 23.5 · R 72.2</span></div><small>fresh aging · detect 01:47:05</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 23.5/100, risque 72.2/100 (risque élevé). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>BTC</strong><span>P 22.5 · R 72.1</span></div><small>fresh aging · detect 01:48:22</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 22.5/100, risque 72.1/100 (risque élevé). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>$MFRG</strong><span>P 19.7 · R 72.0</span></div><small>fresh fresh · detect 02:27:31</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 19.7/100, risque 72.0/100 (risque élevé). Fraîcheur observation : fresh. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>#Penissad</strong><span>P 26.2 · R 71.9</span></div><small>fresh aging · detect 01:58:12</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 26.2/100, risque 71.9/100 (risque élevé). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><article class='glass pair'><div class='pair-top'><strong>DOOROC</strong><span>P 25.9 · R 71.4</span></div><small>fresh aging · detect 01:47:11</small><small>utilisées : liquidity_usd, m5_volume_usd, m5_buys, m5_sells, buy_sell_ratio, m5_change_pct</small><small>manquantes : —</small><small>Classe : RISQUE ÉLEVÉ. Potentiel 25.9/100, risque 71.4/100 (risque élevé). Fraîcheur observation : aging. Score heuristique informatif — non prédictif / non preuve de rentabilité.</small></article><h3>Données insuffisantes</h3><p class='glass note'>Aucun token dans cette classe.</p><h2>ÉVALUATION DU SCORING</h2><p class='sub'>Compare scores initiaux vs labels measured_on_time uniquement. Corrélation ≠ causalité ≠ rentabilité. Lecture seule — aucune pondération modifiée, aucun ordre. Rafraîchi avec la page.</p><div class='grid'><section class='glass stat'><span>Scores en entrée</span><b>3418</b></section><section class='glass stat'><span>Évalués (exact)</span><b>1239</b></section><section class='glass stat'><span>Couverture</span><b>41.5%</b></section><section class='glass stat'><span>TOP +10% (rollup)</span><b>38%</b></section><section class='glass stat'><span>Faux positifs</span><b>113</b></section><section class='glass stat'><span>Opportunités manquées</span><b>0</b></section><section class='glass stat'><span>Dernière MAJ</span><b>03:21:39</b></section></div><article class='glass pair'><strong>Horizon 1m</strong><small>n=770 · médiane -0.4835% · +10% 23% · -10% 40%</small></article><article class='glass pair'><strong>Horizon 5m</strong><small>n=501 · médiane -14.4038% · +10% 28% · -10% 54%</small></article><article class='glass pair'><strong>Horizon 15m</strong><small>n=600 · médiane -19.8026% · +10% 22% · -10% 60%</small></article><article class='glass pair'><strong>Horizon 30m</strong><small>n=750 · médiane -24.8508% · +10% 15% · -10% 64%</small></article><h2>TOKEN INTELLIGENCE (V1)</h2><p class='sub'>Snapshot fichier V1 (lecture seule, historique conservé). Pour intégrité temporelle / as_of : section V2.</p><div class='grid'><section class='glass stat'><span>Tokens (fichier)</span><b>450</b></section><section class='glass stat'><span>Avec dynamique</span><b>309</b></section><section class='glass stat'><span>Médiane Δ prix</span><b>0.0%</b></section><section class='glass stat'><span>Snapshot</span><b>18:32:11</b></section></div><h2>TOKEN INTELLIGENCE V2</h2><p class='sub'>Temporal integrity : as_of exclut le futur. Hausse ≠ accélération. Source unifiée (fichier frais / recompute). Aucun ordre, aucun réseau, aucun impact scoring.</p><div class='grid'><section class='glass stat'><span>Calcul</span><b>02:30:11</b></section><section class='glass stat'><span>Fraîcheur</span><b>fresh</b></section><section class='glass stat'><span>Source</span><b>file_fresh</b></section><section class='glass stat'><span>Mints analysés</span><b>33824</b></section><section class='glass stat'><span>Obs exploitées</span><b>105009</b></section><section class='glass stat'><span>Accélération réelle</span><b>1256</b></section><section class='glass stat'><span>Ralentissement</span><b>1078</b></section><section class='glass stat'><span>Hausse ≠ accel</span><b>870</b></section><section class='glass stat'><span>Alertes</span><b>21238</b></section><section class='glass stat'><span>Médiane Δ prix</span><b>0.0%</b></section><section class='glass stat'><span>INSUFFICIENT</span><b>14239</b></section></div><h2>AI DATA READINESS</h2><p class='sub'>Mesure si les labels exacts suffisent pour un futur train. Aucun modèle entraîné ici. Seuils : ≥200 exact / horizon, ≥30 pos, ≥30 neg. Missing ≠ 0. Hors trading / scoring.</p><article class='glass pair' style='border:1px solid #e0c070;'><strong>Blocage entraînement</strong><small>horizons_ready:1m,5m,15m,30m · datasets_not_materialized_until_explicit_train_phase</small></article><div class='grid'><section class='glass stat'><span>Statut global</span><b>READY_FOR_TRAINING</b></section><section class='glass stat'><span>Exact (tous horizons)</span><b>2160</b></section><section class='glass stat'><span>Detects / rows</span><b>97789/33827</b></section><section class='glass stat'><span>Qualité temporelle</span><b>OK</b></section><section class='glass stat'><span>Retard médian</span><b>28.9s</b></section><section class='glass stat'><span>Calcul</span><b>02:31:01</b></section></div><article class='glass pair'><strong>1m · READY_FOR_TRAINING</strong><small>exact 467 · +/− 95/372 · prog 100% · late 1594</small></article><article class='glass pair'><strong>5m · READY_FOR_TRAINING</strong><small>exact 1181 · +/− 328/853 · prog 100% · late 676</small></article><article class='glass pair'><strong>15m · READY_FOR_TRAINING</strong><small>exact 265 · +/− 59/206 · prog 100% · late 844</small></article><article class='glass pair'><strong>30m · READY_FOR_TRAINING</strong><small>exact 247 · +/− 35/212 · prog 100% · late 1010</small></article><h2>TOKEN INTELLIGENCE ANALYTICS</h2><p class='sub'>Laboratoire statistique t0 ↔ outcomes exacts. Association ≠ causalité ≠ edge. Missing ≠ 0. Score join : score_ts &lt; outcome_ts. Hors trading / train.</p><div class='grid'><section class='glass stat'><span>Tokens (mints)</span><b>776</b></section><section class='glass stat'><span>Rows dataset</span><b>776</b></section><section class='glass stat'><span>Exact (tous horizons)</span><b>71</b></section><section class='glass stat'><span>Qualité</span><b>measured_on_time</b></section><section class='glass stat'><span>Dernière MAJ</span><b>20:06:16</b></section></div><article class='glass pair'><strong>1m · ok</strong><small>n=23 · tokens=23 · med -11.96% · up/down 26%/70% · miss 753</small></article><article class='glass pair'><strong>5m · ok</strong><small>n=25 · tokens=25 · med -5.47% · up/down 36%/60% · miss 737</small></article><article class='glass pair'><strong>15m · ok</strong><small>n=23 · tokens=23 · med -0.49% · up/down 30%/65% · miss 742</small></article><article class='glass pair'><strong>30m · insuff.</strong><small>n=0 · tokens=0 · med — · up/down —/— · miss 776</small></article><p class='sub'>Scoring classes @15m (anti-leak)</p><article class='glass pair'><strong>TOP_OPPORTUNITIES</strong><small>n=0 · med — · up —</small></article><article class='glass pair'><strong>WATCH</strong><small>n=14 · med -0.35% · up 7%</small></article><article class='glass pair'><strong>HIGH_RISK</strong><small>n=0 · med — · up —</small></article><article class='glass pair'><strong>Caractéristiques @hausses (15m médiane t0)</strong><small>liquidity_usd=12307.9174 · m5_volume_usd=1788.7945979189 · buy_sell_ratio=0.75 · m5_change_pct=2.958 · score=68.0 · n_up=7</small></article><article class='glass pair'><strong>Caractéristiques @baisses (15m médiane t0)</strong><small>liquidity_usd=2854.8315 · m5_volume_usd=2203.4316647693 · buy_sell_ratio=0.6235 · m5_change_pct=5.381 · score=55.0 · n_down=15</small></article><article class='glass pair'><strong>Association max |Δmed| (≠ causalité)</strong><small>5m · high_vol_price_up · Δmed=-31.684620000000002 · n_match=13</small></article><article class='glass pair'><strong>Configurations étudiées @15m</strong><small>high_liq_buy_pressure(ok match=11) · high_vol_price_up(ok match=12) · buys_up_liq_stable(ok match=13) · high_score_active(ok match=10) · low_liq_high_sells(n&lt; match=0)</small></article><article class='glass pair'><strong>Qualité statistique</strong><small>Seuil n≥5 · déséquilibres signalés · pas de conclusion sur petits n · pas de preuve de rentabilité.</small></article><h2>DATA CONSOLIDATION</h2><p class='sub'>Cohérence temporelle et snapshot dataset. ≠ entraînement. Collecteur inchangé.</p><div class='grid'><section class='glass stat'><span>Intégrité</span><b>FAIL</b></section><section class='glass stat'><span>Rows</span><b>4235</b></section><section class='glass stat'><span>AI_STATUS</span><b>TRAINED_SHADOW</b></section><section class='glass stat'><span>Dernière MAJ</span><b>2026-11-24 19:38</b></section></div><article class='glass pair'><strong>Exacts dataset (measured_on_time)</strong><small>1m=466 · 5m=1231 · 15m=360 · 30m=373</small></article><h2>TOKEN ANALYTICS ADVANCED</h2><p class='sub'>Lifts t0→exact (Phase 4). Association ≠ causalité ≠ modèle. Hors trading / train.</p><article class='glass pair'><strong>5m · liquidity_usd/high</strong><small>lift=2.8888888888888893 · P(+10%)=0.7777777777777778 · n=9</small></article><article class='glass pair'><strong>1m · age_seconds/high</strong><small>lift=2.875 · P(+10%)=0.25 · n=8</small></article><article class='glass pair'><strong>5m · score/high</strong><small>lift=2.6 · P(+10%)=0.7 · n=10</small></article><article class='glass pair'><strong>15m · liquidity_usd/high</strong><small>lift=2.3958333333333335 · P(+10%)=0.625 · n=8</small></article><h2>AI LABEL YIELD</h2><p class='sub'>measured_on_time uniquement. Adaptive RPM et gap seuils. ≠ TRAINED · hors trading.</p><div class='grid'><section class='glass stat'><span>Adaptive RPM</span><b>5</b></section><section class='glass stat'><span>TRAIN_GO</span><b>NO</b></section><section class='glass stat'><span>AI_STATUS</span><b>TRAINED_SHADOW</b></section><section class='glass stat'><span>Patch collecte</span><b>v1_path_pause_min_keep</b></section></div><article class='glass pair'><strong>1m · exact 466</strong><small>35.0/h · ETA 0.0 h</small></article><article class='glass pair'><strong>5m · exact 1231</strong><small>39.0/h · ETA 0.0 h</small></article><article class='glass pair'><strong>15m · exact 360</strong><small>9.0/h · ETA 0.0 h</small></article><article class='glass pair'><strong>30m · exact 373</strong><small>10.0/h · ETA 0.0 h</small></article><h2>AI LEARNING PREP</h2><p class='sub'>Go/No-Go entraînement (Phase 5). Aucun train automatique ici. Shortfalls = mesure, pas un modèle entraîné.</p><div class='grid'><section class='glass stat'><span>TRAIN_GO</span><b>YES</b></section><section class='glass stat'><span>AI_STATUS</span><b>TRAINED_SHADOW</b></section><section class='glass stat'><span>Readiness</span><b>READY_FOR_TRAINING</b></section></div><article class='glass pair'><strong>1m · exact 251</strong><small>manque exact 0 · pos 0 · neg 0</small></article><article class='glass pair'><strong>5m · exact 201</strong><small>manque exact 0 · pos 0 · neg 0</small></article><article class='glass pair'><strong>15m · exact 216</strong><small>manque exact 0 · pos 0 · neg 0</small></article><article class='glass pair'><strong>30m · exact 283</strong><small>manque exact 0 · pos 0 · neg 0</small></article><h2>TRAIN_GO GAP FORECAST</h2><p class='sub'>Shortfalls lifetime + ETA fenêtre 1h (taux measured_on_time). Indicatif · DATA_COLLECTION · aucun train auto · ≠ TRAINED.</p><div class='grid'><section class='glass stat'><span>TRAIN_GO</span><b>YES</b></section><section class='glass stat'><span>ETA globale</span><b>1.4 h</b></section><section class='glass stat'><span>Seuils exact</span><b>≥200</b></section><section class='glass stat'><span>pos / neg</span><b>≥30 / ≥30</b></section><section class='glass stat'><span>Spent DEMO</span><b>99.00 USD</b></section></div><article class='glass pair'><strong>1m · exact 217</strong><small>Δe 0 · Δpos 0 · Δneg 0 · ETA e 0.0h · p 0.0 · n 0.0h · goulot 0.0h ()</small></article><article class='glass pair'><strong>5m · exact 182</strong><small>Δe 18 · Δpos 0 · Δneg 0 · ETA e 1.4h · p 0.0 · n 0.0h · goulot 1.4h (exact)</small></article><article class='glass pair'><strong>15m · exact 198</strong><small>Δe 2 · Δpos 0 · Δneg 0 · ETA e 0.1h · p 0.0 · n 0.0h · goulot 0.1h (exact)</small></article><article class='glass pair'><strong>30m · exact 245</strong><small>Δe 0 · Δpos 0 · Δneg 0 · ETA e 0.0h · p 0.0 · n 0.0h · goulot 0.0h ()</small></article><h2>AI CLASSIFICATION</h2><p class='sub'>EXCELLENT/BON/WATCH/RISQUÉ/INSUFFISANT — heuristique t0 mesurable. ≠ modèle entraîné ≠ ordre. Hors trading.</p><div class='grid'><section class='glass stat'><span>EXCELLENT</span><b>16</b></section><section class='glass stat'><span>BON</span><b>8</b></section><section class='glass stat'><span>WATCH</span><b>6</b></section><section class='glass stat'><span>Batch n</span><b>30</b></section></div><h2>GOAL IA — PHASES 6→8</h2><p class='sub'>Entraînement gated (Phase 6). Shadow + eval infra (7–8). Phase 9 interdite sans preuves. Aucun ordre.</p><div class='grid'><section class='glass stat'><span>TRAIN_GO</span><b>YES</b></section><section class='glass stat'><span>AI_STATUS</span><b>TRAINED_SHADOW</b></section><section class='glass stat'><span>Phase 6 gate</span><b>ATTEMPTED</b></section><section class='glass stat'><span>Modèle TRAINED</span><b>oui</b></section><section class='glass stat'><span>Phase 9</span><b>FORBIDDEN</b></section><section class='glass stat'><span>Shadow batch</span><b>15</b></section><section class='glass stat'><span>Joins exact</span><b>1765</b></section><section class='glass stat'><span>Shadow records</span><b>1399</b></section><section class='glass stat'><span>UNTRAINED preds</span><b>835</b></section><section class='glass stat'><span>Probas numériques</span><b>564</b></section><section class='glass stat'><span>Métriques ML</span><b>disponibles</b></section></div><h2>AI SHADOW / MATURITÉ</h2><p class='sub'>Prédictions shadow sans exécution (UNTRAINED OK). Mesuré ≠ analyse ≠ prédiction. Intégration trading non automatique.</p><div class='grid'><section class='glass stat'><span>Shadow preds</span><b>10</b></section><section class='glass stat'><span>Statut UNTRAINED</span><b>0</b></section><section class='glass stat'><span>Trading lié</span><b>non</b></section><section class='glass stat'><span>AI_STATUS</span><b>TRAINED_SHADOW</b></section><section class='glass stat'><span>MATURE</span><b>NO</b></section><section class='glass stat'><span>Intégration trading</span><b>interdite</b></section></div><h2>GROK SUPERVISOR</h2><p class='sub'>Grok 4.7 — priorisation shadow. Aucun ordre. Phase 9 interdite.</p><div class='grid'><section class='glass stat'><span>Mode</span><b>xai_api</b></section><section class='glass stat'><span>OK</span><b>oui</b></section><section class='glass stat'><span>Cases pack</span><b>80</b></section><section class='glass stat'><span>Benchmark</span><b>SHORT_CAPABLE</b></section><section class='glass stat'><span>Trading lié</span><b>non</b></section></div><article class='glass pair'><strong>Rapport</strong><small>## Verdict
 
-    <div class="kpis" id="kpis"></div>
+Shadow only — aucun ordre, Phase 9 interdite. Le benchmark **SHORT_CAPABLE** tient sur le logistic 1m/5m ; 15m/30m et le lightgbm 1m sont **WEAK**. Dans l’échantillon (24/80, pas les 384), le potentiel court mesuré se concentre sur quelques pops 60s/300s, pas sur le score t0. Infra **WARN** : `open_1m=0` et 429 récent — cette liste est un classement de cas déjà labellisés, pas une file live.
 
-    <div class="grid">
-      <section class="panel glass">
-        <h2>Positions ouvertes (sample)</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Token</th>
-              <th>Entry</th>
-              <th>Mark</th>
-              <th>PnL</th>
-              <th>Liq</th>
-              <th>Âge</th>
-            </tr>
-          </thead>
-          <tbody id="positions"></tbody>
-        </table>
-      </section>
+## Watchlist (max 8)
 
-      <section class="panel glass">
-        <h2>Feed (sample)</h2>
-        <ul class="feed" id="feed"></ul>
-      </section>
-    </div>
+Classement par horizon court **mesuré** (`measured_on_time` seulement). Pas un signal d’exécution.
 
-    <footer id="footer">Chargement des données sample…</footer>
-  </div>
-
-  <script>
-    function toneClass(tone) {
-      if (tone === "up") return "up";
-      if (tone === "down") return "down";
-      return "";
+| # | Symbole | Mint | Court mesuré | Lecture |
+|---|---------|------|----------------|---------|
+| 1 | Hat | `3YpDpFHZ…pump` | 60s **+163.2%** (y+50) ; 300s **+112.9%** (y+50) ; 900s +18.7% | Seul cas avec 1m et 5m forts et encore positifs à 15m/30m. Liq ~3.1k, vol/liq 0.36. |
+| 2 | MONK | `Dv8LzKGG…pump` | 300s **+104.9%** (y+50) ; **pas de label 1m** | m5 t0 seulem…</small></article></details>
+</main>
+<script>
+(function () {
+  var INTERVAL_MS = 1500;
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text == null ? "—" : String(text);
+  }
+  function renderPositions(rows) {
+    if (!rows || !rows.length) {
+      return "<p class='glass note'>Aucune position ouverte.</p>";
     }
-
-    function fmtPct(n) {
-      const sign = n > 0 ? "+" : "";
-      return sign + n + "%";
+    return rows.map(function (p) {
+      return (
+        "<article class='glass pair'><div class='pair-top'>" +
+        "<strong>" + esc(p.symbol) + "</strong>" +
+        "<span class='" + esc(p.klass || "") + "'>" + esc(p.pnl) + "</span>" +
+        "</div><small>mise " + esc(p.size) + " USD · entrée " + esc(p.entry)
+        + (p.p != null ? " · IA p=" + esc(p.p) : "")
+        + "</small></article>"
+      );
+    }).join("");
+  }
+  function renderClosed(rows) {
+    if (!rows || !rows.length) {
+      return "<p class='glass note'>Aucun trade fermé.</p>";
     }
-
-    async function load() {
-      const res = await fetch("./api/live.json", { cache: "no-store" });
-      const data = await res.json();
-
-      document.getElementById("modeBadge").textContent =
-        data.label || "sample / pas live trading";
-
-      const kpis = document.getElementById("kpis");
-      kpis.innerHTML = (data.kpis || []).map((k) => `
-        <article class="kpi glass">
-          <div class="label">${k.label}</div>
-          <div class="value ${toneClass(k.tone)}">${k.value}${k.unit ? " " + k.unit : ""}</div>
-        </article>
-      `).join("");
-
-      const body = document.getElementById("positions");
-      body.innerHTML = (data.positions || []).map((p) => `
-        <tr>
-          <td>
-            <strong>${p.symbol}</strong>
-            <div class="mono" style="color:var(--muted)">${p.mint_short}</div>
-          </td>
-          <td class="mono">${p.entry_usd}</td>
-          <td class="mono">${p.mark_usd}</td>
-          <td class="mono ${p.pnl_pct >= 0 ? "up" : "down"}">${fmtPct(p.pnl_pct)}</td>
-          <td class="mono">${p.liq_usd}</td>
-          <td class="mono">${p.age_min}m</td>
-        </tr>
-      `).join("");
-
-      const feed = document.getElementById("feed");
-      feed.innerHTML = (data.feed || []).map((f) => `
-        <li><time>${f.t}</time><span>${f.msg}</span></li>
-      `).join("");
-
-      document.getElementById("footer").textContent =
-        (data.disclaimer || "Sample only.") +
-        " · généré " + (data.generated_at || "—") +
-        " · bankroll démo " + (data.bankroll?.demo_usd ?? "—") + " USD";
-    }
-
-    load().catch((err) => {
-      document.getElementById("footer").textContent =
-        "Impossible de charger api/live.json — " + err.message;
-    });
-  </script>
+    return rows.map(function (t) {
+      return (
+        "<article class='glass pair'><div class='pair-top'>" +
+        "<strong>" + esc(t.symbol) + "</strong>" +
+        "<span>" + esc(t.reason) + "</span>" +
+        "</div><small>mise " + esc(t.size) + " USD</small></article>"
+      );
+    }).join("");
+  }
+  function renderJournal(lines) {
+    if (!lines || !lines.length) return "<small>Pas encore de journal.</small>";
+    return lines.map(function (l) { return "<small>" + esc(l) + "</small>"; }).join("");
+  }
+  function tick() {
+    fetch("/api/live.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        setText("live-cap", d.cap);
+        setText("live-sol", d.sol);
+        setText("live-sol-n", d.sol_n);
+        setText("live-spent", d.spent);
+        setText("live-exposure", d.exposure);
+        setText("live-remain", d.remain);
+        var pnl = document.getElementById("live-pnl");
+        if (pnl) {
+          pnl.textContent = d.pnl || "—";
+          pnl.className = d.pnl_klass || "";
+        }
+        setText("live-npos", d.n_pos);
+        setText("live-nclosed", d.n_closed);
+        var pos = document.getElementById("live-positions");
+        if (pos) pos.innerHTML = renderPositions(d.positions);
+        var clo = document.getElementById("live-closed");
+        if (clo) clo.innerHTML = renderClosed(d.closed);
+        var jou = document.getElementById("live-journal");
+        if (jou) jou.innerHTML = renderJournal(d.journal);
+        var labelEl = document.getElementById("live-label");
+        if (labelEl && d.label) {
+          labelEl.innerHTML =
+            "<span class='ops-dot warn' aria-hidden='true'></span>" + esc(d.label);
+        }
+        var tickEl = document.getElementById("live-tick");
+        if (tickEl) {
+          var sec = d.ts ? new Date(d.ts * 1000).toLocaleTimeString() : "";
+          var m = d.mtime ? " · mtime " + d.mtime : "";
+          tickEl.textContent = "PAPER live · api/live.json · " + sec + m;
+        }
+      })
+      .catch(function () {});
+  }
+  tick();
+  setInterval(tick, INTERVAL_MS);
+})();
+</script>
 </body>
 </html>
+
+

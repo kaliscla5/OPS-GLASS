@@ -1,54 +1,97 @@
 {
-  "mode": "sample",
-  "label": "sample / pas live trading",
-  "generated_at": "2026-11-28T01:00:00Z",
-  "disclaimer": "Frozen demo snapshot. Not live trading. No real orders.",
-  "bankroll": {
-    "demo_usd": 500,
-    "open_positions": 3,
-    "max_open": 10,
-    "stake_usd": 10
-  },
-  "kpis": [
-    { "id": "pnl_session", "label": "PnL session", "value": "+42.80", "unit": "USD", "tone": "up" },
-    { "id": "win_rate", "label": "Win rate", "value": "58", "unit": "%", "tone": "neutral" },
-    { "id": "open", "label": "Positions ouvertes", "value": "3", "unit": "", "tone": "neutral" },
-    { "id": "skipped", "label": "Skips (liq/âge)", "value": "17", "unit": "", "tone": "down" }
-  ],
+  "ok": true,
+  "mode": "demo",
+  "label": "PAPER live · pas réel",
+  "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
+  "mtime": "2026-11-28T03:11:49+01:00",
+  "ts": 1795831909.8930984,
+  "real_orders": "no",
+  "phase9": "off",
+  "cap": "403.39 USD",
+  "sol": "5.5958 SOL",
+  "sol_n": "5.5958",
+  "spent": "1 082 USD (sans plafond)",
+  "spent_n": 1082.0,
+  "lifetime_spent_usd": 1082.0,
+  "exposure": "20.00 USD",
+  "remain": "illimité",
+  "pnl": "+9.03 USD",
+  "pnl_klass": "pos",
+  "n_pos": 2,
+  "n_closed": 99,
   "positions": [
     {
-      "symbol": "PEPE2",
-      "mint_short": "7xK…9aF",
-      "entry_usd": 10,
-      "mark_usd": 13.4,
-      "pnl_pct": 34,
-      "age_min": 12,
-      "liq_usd": 4200
+      "symbol": "Pinky",
+      "pnl": "+6.67 USD",
+      "klass": "pos",
+      "size": 10.0,
+      "entry": 1.6576748577411902e-05,
+      "p": 0.402
     },
     {
-      "symbol": "BONKZ",
-      "mint_short": "3mP…2qR",
-      "entry_usd": 10,
-      "mark_usd": 8.1,
-      "pnl_pct": -19,
-      "age_min": 8,
-      "liq_usd": 2800
-    },
-    {
-      "symbol": "WIFX",
-      "mint_short": "9kL…4tY",
-      "entry_usd": 10,
-      "mark_usd": 11.2,
-      "pnl_pct": 12,
-      "age_min": 4,
-      "liq_usd": 6100
+      "symbol": "dihscount",
+      "pnl": "+2.36 USD",
+      "klass": "pos",
+      "size": 10.0,
+      "entry": 8.113816313254865e-06,
+      "p": 0.3967
     }
   ],
-  "feed": [
-    { "t": "01:42", "msg": "Skip CATS — liq 1.1k < DEMO_PAPER_MIN_LIQ" },
-    { "t": "01:38", "msg": "Paper entry WIFX @ 10 USD (sample)" },
-    { "t": "01:31", "msg": "Trail arm PEPE2 +34%" },
-    { "t": "01:22", "msg": "Skip DOGEAI — âge 31 min > 25" },
-    { "t": "01:15", "msg": "Paper entry BONKZ @ 10 USD (sample)" }
-  ]
+  "closed": [
+    {
+      "symbol": "史克螂",
+      "reason": "stop",
+      "size": 10.0
+    },
+    {
+      "symbol": "Crema",
+      "reason": "stop",
+      "size": 10.0
+    },
+    {
+      "symbol": "Datacat",
+      "reason": "stop",
+      "size": 10.0
+    },
+    {
+      "symbol": "WINCULT",
+      "reason": "profit",
+      "size": 10.0
+    },
+    {
+      "symbol": "Sol",
+      "reason": "profit",
+      "size": 10.0
+    },
+    {
+      "symbol": "Voyager",
+      "reason": "midhold_dust",
+      "size": 10.0
+    },
+    {
+      "symbol": "rice",
+      "reason": "midhold_dust",
+      "size": 10.0
+    },
+    {
+      "symbol": "WINTER",
+      "reason": "repli",
+      "size": 10.0
+    }
+  ],
+  "journal": [
+    "Coins pump.fun gardés: 0.",
+    "Symbiose IA: 0/0 paper (0×mise22).",
+    "Aucun memecoin pump.fun gardé pour une mise.",
+    "Cycle démo 55",
+    "Solde du compte: 5.5958 SOL (403.39 USD). Réserve de frais 0.05 SOL.",
+    "Coins pump.fun gardés: 0.",
+    "Symbiose IA: 0/0 paper (0×mise22).",
+    "Aucun memecoin pump.fun gardé pour une mise."
+  ],
+  "refresh": {
+    "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
+    "command": "python E:\\artémis\\ops-glass\\refresh_live_from_demo_state.py",
+    "poll_ui": "index.html fetch /api/live.json toutes les 1,5 s"
+  }
 }
