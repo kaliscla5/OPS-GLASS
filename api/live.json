@@ -3,11 +3,11 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-29T22:46:50+01:00",
-  "ts": 1795988810.4791648,
+  "mtime": "2026-11-29T22:47:48+01:00",
+  "ts": 1795988868.5853665,
   "real_orders": "no",
   "phase9": "off",
-  "cap": "991.65 USD",
+  "cap": "490.31 USD",
   "sol": "6.9419 SOL",
   "sol_n": "6.9419",
   "spent": "20 USD (sans plafond)",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Scan: gecko new_pools page 1: HTTP 200",
-    "Scan: Pump.fun vus: 18, paires publiées: 18 (dont déjà en cache TTL: 18)",
-    "Scan: shared_scan age=0.7s seq=2548",
-    "Solde du compte: 6.9419 SOL (991.65 USD). Réserve de frais 0.05 SOL.",
-    "Coins pump.fun gardés: 1.",
-    "Achat refusé SLOPLESS: filtre paper (liq_low).",
-    "Symbiose IA: 0/1 paper (0×mise22).",
-    "Aucun memecoin pump.fun gardé pour une mise."
+    "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 501.34, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé).",
+    "Cycle démo 2994",
+    "Source: GeckoTerminal shared. Paires vues: 0.",
+    "Scan: gecko new_pools page 1: HTTP 429",
+    "Scan: gecko 429 backoff 4.4s",
+    "Scan: shared_scan age=3.3s seq=2559",
+    "Solde du compte: 6.9419 SOL (490.31 USD). Réserve de frais 0.05 SOL.",
+    "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 501.34, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé)."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
