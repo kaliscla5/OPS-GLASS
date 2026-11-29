@@ -8,11 +8,11 @@ Label UI : **PAPER live · pas réel** · `REAL_ORDERS=no` · Phase 9 off.
 
 L’UI poll toutes les ~1,5 s :
 
-1. **GitHub raw** (hébergé / apps) :
-   `https://raw.githubusercontent.com/kaliscla5/OPS-GLASS/main/api/live.json?t=…`
+1. **GitHub raw** (hébergé / apps) — branche **`live`** :
+   `https://raw.githubusercontent.com/kaliscla5/OPS-GLASS/live/api/live.json?t=…`
 2. **Fallback local** : `/api/live.json?t=…` (serve local)
 
-Le PC pousse `api/live.json` sur `main` après chaque refresh `demo_state` — **pas besoin de republish** l’app pour mettre à jour les chiffres PAPER.
+Le PC pousse `api/live.json` sur la branche **`live`** après chaque refresh `demo_state` — **pas besoin de republish** l’app pour mettre à jour les chiffres PAPER.
 
 ## Données
 
@@ -26,7 +26,7 @@ Le PC pousse `api/live.json` sur `main` après chaque refresh `demo_state` — *
 python E:\artémis\ops-glass\refresh_live_from_demo_state.py
 ```
 
-Puis commit / push `api/live.json` vers `main`. Lecture seule. Ne démarre rien. Ne lit pas `.env`.
+Puis commit / push `api/live.json` vers la branche **`live`**. Lecture seule. Ne démarre rien. Ne lit pas `.env`.
 
 ## Publish
 
