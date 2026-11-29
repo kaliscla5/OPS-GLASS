@@ -3,8 +3,8 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-29T21:58:46+01:00",
-  "ts": 1795985926.3091776,
+  "mtime": "2026-11-29T21:59:45+01:00",
+  "ts": 1795985985.5843194,
   "real_orders": "no",
   "phase9": "off",
   "cap": "498.98 USD",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Source: GeckoTerminal shared. Paires vues: 0.",
-    "Scan: gecko new_pools page 1: HTTP 429",
-    "Scan: gecko 429 backoff 4.6s",
-    "Scan: shared_scan age=1.0s seq=1985",
+    "Source: GeckoTerminal shared. Paires vues: 17.",
+    "Scan: gecko new_pools page 1: HTTP 200",
+    "Scan: Pump.fun vus: 17, paires publiées: 17 (dont déjà en cache TTL: 17)",
+    "Scan: shared_scan age=3.3s seq=1997",
     "Solde du compte: 6.9419 SOL (498.98 USD). Réserve de frais 0.05 SOL.",
-    "Coins pump.fun gardés: 0.",
-    "Symbiose IA: 0/0 paper (0×mise22).",
-    "Aucun memecoin pump.fun gardé pour une mise."
+    "Score obs PINKJAK: 79/100 (acceleration_acheteur).",
+    "Score obs FHC: 56/100 (accumulation_possible).",
+    "Score obs wayne?: 52/100 (peu_actif)."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
