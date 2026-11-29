@@ -3,11 +3,11 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-29T22:28:45+01:00",
-  "ts": 1795987725.9350054,
+  "mtime": "2026-11-29T22:29:46+01:00",
+  "ts": 1795987786.517915,
   "real_orders": "no",
   "phase9": "off",
-  "cap": "492.25 USD",
+  "cap": "492.46 USD",
   "sol": "6.9419 SOL",
   "sol_n": "6.9419",
   "spent": "20 USD (sans plafond)",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Achat refusé MI: filtre paper (liq_low).",
-    "Symbiose IA: 0/1 paper (0×mise22).",
-    "Aucun memecoin pump.fun gardé pour une mise.",
-    "Cycle démo 2788",
-    "Source: GeckoTerminal shared. Paires vues: 20.",
-    "Scan: gecko new_pools page 1: HTTP 200",
-    "Scan: Pump.fun vus: 20, paires publiées: 20 (dont déjà en cache TTL: 20)",
-    "Scan: shared_scan age=0.6s seq=2337"
+    "Source: GeckoTerminal shared. Paires vues: 0.",
+    "Scan: gecko new_pools page 1: HTTP 429",
+    "Scan: gecko 429 backoff 2.3s",
+    "Scan: shared_scan age=5.0s seq=2347",
+    "Solde du compte: 6.9419 SOL (492.46 USD). Réserve de frais 0.05 SOL.",
+    "Coins pump.fun gardés: 0.",
+    "Symbiose IA: 0/0 paper (0×mise22).",
+    "Aucun memecoin pump.fun gardé pour une mise."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
