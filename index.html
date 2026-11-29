@@ -252,43 +252,59 @@ Classement par horizon court **mesuré** (`measured_on_time` seulement). Pas un 
     if (!lines || !lines.length) return "<small>Pas encore de journal.</small>";
     return lines.map(function (l) { return "<small>" + esc(l) + "</small>"; }).join("");
   }
+  // Prefer GitHub `live` branch (PC autonomous push) so hosted UI updates without republish.
+  // Fall back to same-origin /api/live.json for local serve.
+  var LIVE_URLS = [
+    "https://raw.githubusercontent.com/kaliscla5/OPS-GLASS/live/api/live.json",
+    "/api/live.json"
+  ];
+  function applyLive(d) {
+    if (!d || !d.ok) return;
+    setText("live-cap", d.cap);
+    setText("live-sol", d.sol);
+    setText("live-sol-n", d.sol_n);
+    setText("live-spent", d.spent);
+    setText("live-exposure", d.exposure);
+    setText("live-remain", d.remain);
+    var pnl = document.getElementById("live-pnl");
+    if (pnl) {
+      pnl.textContent = d.pnl || "—";
+      pnl.className = d.pnl_klass || "";
+    }
+    setText("live-npos", d.n_pos);
+    setText("live-nclosed", d.n_closed);
+    var pos = document.getElementById("live-positions");
+    if (pos) pos.innerHTML = renderPositions(d.positions);
+    var clo = document.getElementById("live-closed");
+    if (clo) clo.innerHTML = renderClosed(d.closed);
+    var jou = document.getElementById("live-journal");
+    if (jou) jou.innerHTML = renderJournal(d.journal);
+    var labelEl = document.getElementById("live-label");
+    if (labelEl && d.label) {
+      labelEl.innerHTML =
+        "<span class='ops-dot warn' aria-hidden='true'></span>" + esc(d.label);
+    }
+    var tickEl = document.getElementById("live-tick");
+    if (tickEl) {
+      var sec = d.ts ? new Date(d.ts * 1000).toLocaleTimeString() : "";
+      var m = d.mtime ? " · mtime " + d.mtime : "";
+      tickEl.textContent = "PAPER live · api/live.json · " + sec + m;
+    }
+  }
   function tick() {
-    fetch("/api/live.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d || !d.ok) return;
-        setText("live-cap", d.cap);
-        setText("live-sol", d.sol);
-        setText("live-sol-n", d.sol_n);
-        setText("live-spent", d.spent);
-        setText("live-exposure", d.exposure);
-        setText("live-remain", d.remain);
-        var pnl = document.getElementById("live-pnl");
-        if (pnl) {
-          pnl.textContent = d.pnl || "—";
-          pnl.className = d.pnl_klass || "";
-        }
-        setText("live-npos", d.n_pos);
-        setText("live-nclosed", d.n_closed);
-        var pos = document.getElementById("live-positions");
-        if (pos) pos.innerHTML = renderPositions(d.positions);
-        var clo = document.getElementById("live-closed");
-        if (clo) clo.innerHTML = renderClosed(d.closed);
-        var jou = document.getElementById("live-journal");
-        if (jou) jou.innerHTML = renderJournal(d.journal);
-        var labelEl = document.getElementById("live-label");
-        if (labelEl && d.label) {
-          labelEl.innerHTML =
-            "<span class='ops-dot warn' aria-hidden='true'></span>" + esc(d.label);
-        }
-        var tickEl = document.getElementById("live-tick");
-        if (tickEl) {
-          var sec = d.ts ? new Date(d.ts * 1000).toLocaleTimeString() : "";
-          var m = d.mtime ? " · mtime " + d.mtime : "";
-          tickEl.textContent = "PAPER live · api/live.json · " + sec + m;
-        }
-      })
-      .catch(function () {});
+    var i = 0;
+    function tryNext() {
+      if (i >= LIVE_URLS.length) return;
+      var url = LIVE_URLS[i++] + (LIVE_URLS[i - 1].indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+      fetch(url, { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        })
+        .then(applyLive)
+        .catch(tryNext);
+    }
+    tryNext();
   }
   tick();
   setInterval(tick, INTERVAL_MS);

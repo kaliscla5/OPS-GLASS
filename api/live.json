@@ -3,90 +3,43 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-28T03:11:49+01:00",
-  "ts": 1795831909.8930984,
+  "mtime": "2026-11-29T21:49:31+01:00",
+  "ts": 1795985371.2759283,
   "real_orders": "no",
   "phase9": "off",
-  "cap": "403.39 USD",
-  "sol": "5.5958 SOL",
-  "sol_n": "5.5958",
-  "spent": "1 082 USD (sans plafond)",
-  "spent_n": 1082.0,
-  "lifetime_spent_usd": 1082.0,
-  "exposure": "20.00 USD",
+  "cap": "499.12 USD",
+  "sol": "6.9419 SOL",
+  "sol_n": "6.9419",
+  "spent": "20 USD (sans plafond)",
+  "spent_n": 20.0,
+  "lifetime_spent_usd": 20.0,
+  "exposure": "0.00 USD",
   "remain": "illimité",
-  "pnl": "+9.03 USD",
+  "pnl": "+0.00 USD",
   "pnl_klass": "pos",
-  "n_pos": 2,
-  "n_closed": 99,
-  "positions": [
-    {
-      "symbol": "Pinky",
-      "pnl": "+6.67 USD",
-      "klass": "pos",
-      "size": 10.0,
-      "entry": 1.6576748577411902e-05,
-      "p": 0.402
-    },
-    {
-      "symbol": "dihscount",
-      "pnl": "+2.36 USD",
-      "klass": "pos",
-      "size": 10.0,
-      "entry": 8.113816313254865e-06,
-      "p": 0.3967
-    }
-  ],
+  "n_pos": 0,
+  "n_closed": 2,
+  "positions": [],
   "closed": [
     {
-      "symbol": "史克螂",
-      "reason": "stop",
-      "size": 10.0
-    },
-    {
-      "symbol": "Crema",
-      "reason": "stop",
-      "size": 10.0
-    },
-    {
-      "symbol": "Datacat",
-      "reason": "stop",
-      "size": 10.0
-    },
-    {
-      "symbol": "WINCULT",
-      "reason": "profit",
-      "size": 10.0
-    },
-    {
-      "symbol": "Sol",
-      "reason": "profit",
-      "size": 10.0
-    },
-    {
-      "symbol": "Voyager",
-      "reason": "midhold_dust",
-      "size": 10.0
-    },
-    {
-      "symbol": "rice",
-      "reason": "midhold_dust",
-      "size": 10.0
-    },
-    {
-      "symbol": "WINTER",
+      "symbol": "Intel AI",
       "reason": "repli",
+      "size": 10.0
+    },
+    {
+      "symbol": "BOOMER",
+      "reason": "stop",
       "size": 10.0
     }
   ],
   "journal": [
-    "Coins pump.fun gardés: 0.",
-    "Symbiose IA: 0/0 paper (0×mise22).",
-    "Aucun memecoin pump.fun gardé pour une mise.",
-    "Cycle démo 55",
-    "Solde du compte: 5.5958 SOL (403.39 USD). Réserve de frais 0.05 SOL.",
-    "Coins pump.fun gardés: 0.",
-    "Symbiose IA: 0/0 paper (0×mise22).",
+    "Scan: Pump.fun vus: 14, paires publiées: 14 (dont déjà en cache TTL: 0)",
+    "Scan: shared_scan age=4.1s seq=1877",
+    "Solde du compte: 6.9419 SOL (499.12 USD). Réserve de frais 0.05 SOL.",
+    "Coins pump.fun gardés: 2.",
+    "Achat refusé COALMAS: filtre paper (liq_low).",
+    "Achat refusé Roots: filtre paper (liq_low).",
+    "Symbiose IA: 0/2 paper (0×mise22).",
     "Aucun memecoin pump.fun gardé pour une mise."
   ],
   "refresh": {
