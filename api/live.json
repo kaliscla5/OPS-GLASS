@@ -3,8 +3,8 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-29T21:53:07+01:00",
-  "ts": 1795985587.968641,
+  "mtime": "2026-11-29T21:53:51+01:00",
+  "ts": 1795985631.461492,
   "real_orders": "no",
   "phase9": "off",
   "cap": "498.85 USD",
@@ -33,13 +33,13 @@
     }
   ],
   "journal": [
+    "Scan: gecko new_pools page 1: HTTP 200",
+    "Scan: Pump.fun vus: 13, paires publiées: 13 (dont déjà en cache TTL: 13)",
+    "Scan: shared_scan age=0.8s seq=1928",
     "Solde du compte: 6.9419 SOL (498.85 USD). Réserve de frais 0.05 SOL.",
-    "Coins pump.fun gardés: 4.",
-    "Achat refusé dogmas: filtre paper (liq_low).",
-    "Achat refusé catmas: filtre paper (liq_low).",
-    "Achat refusé COALMAS: filtre paper (wash_vol).",
-    "Achat refusé Bro: filtre paper (liq_low).",
-    "Symbiose IA: 0/4 paper (0×mise22).",
+    "Coins pump.fun gardés: 1.",
+    "Achat refusé DOGGO: filtre paper (liq_low).",
+    "Symbiose IA: 0/1 paper (0×mise22).",
     "Aucun memecoin pump.fun gardé pour une mise."
   ],
   "refresh": {
