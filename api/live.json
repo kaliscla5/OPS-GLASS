@@ -3,11 +3,11 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-29T23:33:33+01:00",
-  "ts": 1795991613.9736252,
+  "mtime": "2026-11-29T23:34:46+01:00",
+  "ts": 1795991686.966436,
   "real_orders": "no",
   "phase9": "off",
-  "cap": "489.33 USD",
+  "cap": "488.64 USD",
   "sol": "6.9419 SOL",
   "sol_n": "6.9419",
   "spent": "20 USD (sans plafond)",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Source: GeckoTerminal shared. Paires vues: 15.",
+    "Source: GeckoTerminal shared. Paires vues: 14.",
     "Scan: gecko new_pools page 1: HTTP 200",
-    "Scan: Pump.fun vus: 15, paires publiées: 15 (dont déjà en cache TTL: 0)",
-    "Scan: shared_scan age=2.7s seq=3094",
-    "Solde du compte: 6.9419 SOL (489.33 USD). Réserve de frais 0.05 SOL.",
-    "Score obs CIA: 71/100 (neutre).",
-    "Score obs Dick: 42/100 (peu_actif).",
-    "Score obs Nut: 52/100 (peu_actif)."
+    "Scan: Pump.fun vus: 14, paires publiées: 14 (dont déjà en cache TTL: 14)",
+    "Scan: shared_scan age=3.9s seq=3108",
+    "Solde du compte: 6.9419 SOL (488.64 USD). Réserve de frais 0.05 SOL.",
+    "Score obs BILLY: 45/100 (peu_actif).",
+    "Score obs SATINU: 54/100 (peu_actif).",
+    "Score obs FISHBULL: 46/100 (peu_actif)."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
