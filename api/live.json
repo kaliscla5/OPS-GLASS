@@ -3,8 +3,8 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-30T00:53:47+01:00",
-  "ts": 1795996427.4686942,
+  "mtime": "2026-11-30T00:54:46+01:00",
+  "ts": 1795996486.5545185,
   "real_orders": "no",
   "phase9": "off",
   "cap": "494.68 USD",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 496.97, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé).",
-    "Cycle démo 4337",
-    "Source: GeckoTerminal shared. Paires vues: 0.",
-    "Scan: gecko new_pools page 1: HTTP 429",
-    "Scan: gecko 429 backoff 2.2s",
-    "Scan: shared_scan age=3.3s seq=4026",
-    "Solde du compte: 6.9419 SOL (494.68 USD). Réserve de frais 0.05 SOL.",
-    "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 496.97, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé)."
+    "Source: GeckoTerminal shared. Paires vues: 17.",
+    "Scan: gecko new_pools page 1: HTTP 200",
+    "Scan: Pump.fun vus: 17, paires publiées: 17 (dont déjà en cache TTL: 0)",
+    "Scan: shared_scan age=1.6s seq=4039",
+    "Solde du compte: 6.9419 SOL (494.96 USD). Réserve de frais 0.05 SOL.",
+    "Score obs PORN: 75/100 (neutre).",
+    "Score obs AGI: 49/100 (neutre).",
+    "Score obs SOLPEPE: 44/100 (peu_actif)."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
