@@ -1,7 +1,7 @@
 ﻿# PAPER-only autonomous feed for OPS-GLASS.
 # Refresh demo_state -> live.json, mirror store, commit+push ONLY api/live.json to branch `live`.
 # Never starts bot, never reads .env, never REAL_ORDERS, never publish-app, never Phase 9.
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $Repo = "E:\artémis\ops-glass"
 $Python = "python"
 $Refresh = Join-Path $Repo "refresh_live_from_demo_state.py"
@@ -13,6 +13,12 @@ $StatusFile = Join-Path $LogDir "last_feed_status.json"
 $Branch = "live"
 $Remote = "origin"
 $LockFile = Join-Path $LogDir "autonomous_feed.lock"
+
+function Invoke-Git([string[]]$GitArgs) {
+  $out = & git @GitArgs 2>&1
+  $code = $LASTEXITCODE
+  return @{ Code = $code; Out = ($out | Out-String).Trim() }
+}
 
 function Write-Log([string]$msg) {
   $ts = Get-Date -Format "yyyy-MM-ddTHH:mm:ssK"
@@ -55,17 +61,15 @@ try {
   Copy-Item (Join-Path $Repo "index.html") (Join-Path $StoreMirror "index.html") -Force
   Copy-Item (Join-Path $Repo "README.md") (Join-Path $StoreMirror "README.md") -Force
 
-  git fetch $Remote $Branch 2>$null
-  $current = (git rev-parse --abbrev-ref HEAD).Trim()
+  $null = Invoke-Git @("fetch", $Remote, $Branch)
+  $current = (Invoke-Git @("rev-parse", "--abbrev-ref", "HEAD")).Out
   if ($current -ne $Branch) {
-    git checkout -B $Branch "$Remote/$Branch" 2>$null
-    if ($LASTEXITCODE -ne 0) {
-      git checkout -B $Branch
-    }
+    $co = Invoke-Git @("checkout", "-B", $Branch, "$Remote/$Branch")
+    if ($co.Code -ne 0) { $null = Invoke-Git @("checkout", "-B", $Branch) }
   }
 
-  git add -- "api/live.json"
-  $staged = (git diff --cached --name-only)
+  $null = Invoke-Git @("add", "--", "api/live.json")
+  $staged = (Invoke-Git @("diff", "--cached", "--name-only")).Out
   if (-not $staged) {
     Write-Log "NOOP no live.json change"
     $m = Read-Metrics
@@ -88,12 +92,17 @@ try {
 
   $m = Read-Metrics
   $msg = "PAPER live feed: spent=$($m.spent_n) SOL=$($m.sol_n) pos=$($m.n_pos) closed=$($m.n_closed) pnl=$($m.pnl) mtime=$($m.mtime)"
-  git -c user.name="ops-glass-feed" -c user.email="kaliscla5@users.noreply.github.com" commit -m $msg | Out-Host
-  $commitSha = (git rev-parse --short HEAD).Trim()
+  $cm = Invoke-Git @(
+    "-c", "user.name=ops-glass-feed",
+    "-c", "user.email=kaliscla5@users.noreply.github.com",
+    "commit", "-m", $msg
+  )
+  if ($cm.Code -ne 0) { throw "git commit failed: $($cm.Out)" }
+  $commitSha = (Invoke-Git @("rev-parse", "--short", "HEAD")).Out
 
-  git push -u $Remote $Branch 2>&1 | Tee-Object -Variable pushOut | Out-Host
-  if ($LASTEXITCODE -ne 0) {
-    $pushDetail = ($pushOut | Out-String).Trim()
+  $push = Invoke-Git @("push", "-u", $Remote, $Branch)
+  if ($push.Code -ne 0) {
+    $pushDetail = $push.Out
     throw "git push failed: $pushDetail"
   }
   $pushOk = $true
