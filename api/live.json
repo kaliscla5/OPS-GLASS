@@ -3,8 +3,8 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-29T22:38:50+01:00",
-  "ts": 1795988330.9092786,
+  "mtime": "2026-11-29T22:39:51+01:00",
+  "ts": 1795988391.1050754,
   "real_orders": "no",
   "phase9": "off",
   "cap": "489.40 USD",
@@ -33,13 +33,13 @@
     }
   ],
   "journal": [
-    "Solde du compte: 6.9419 SOL (489.40 USD). Réserve de frais 0.05 SOL.",
-    "Coins pump.fun gardés: 4.",
+    "Coins pump.fun gardés: 5.",
+    "Achat refusé CwWb5iP+ETyAT: filtre paper (sells_cap).",
     "Achat refusé Spud: filtre paper (liq_low).",
     "Achat refusé 4CHN: filtre paper (liq_low).",
-    "Achat refusé NAKA: filtre paper (liq_low).",
+    "Achat refusé Solve: filtre paper (no_paper_p).",
     "Achat refusé Spud: filtre paper (liq_low).",
-    "Symbiose IA: 0/4 paper (0×mise22).",
+    "Symbiose IA: 0/5 paper (0×mise22).",
     "Aucun memecoin pump.fun gardé pour une mise."
   ],
   "refresh": {
