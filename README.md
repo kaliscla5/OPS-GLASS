@@ -4,19 +4,21 @@ Dashboard PAPER (démo memecoin) — **pas d’ordres réels**.
 
 Label UI : **PAPER live · pas réel** · `REAL_ORDERS=no` · Phase 9 off.
 
-## Snapshot hébergé (important)
+## Auto-refresh hébergé
 
-L’app publiée sur apps.grok.bot **ne peut pas** interroger le PC en continu. Ce que vous voyez en ligne est un **snapshot** des vrais chiffres PAPER (`demo_state`) au moment du dernier republish — pas un flux live.
+L’UI poll toutes les ~1,5 s :
 
-Pour rafraîchir les chiffres hébergés : relire `demo_state` sur le PC → réécrire `api/live.json` → commit / push / republish.
+1. **GitHub raw** (hébergé / apps) :
+   `https://raw.githubusercontent.com/kaliscla5/OPS-GLASS/main/api/live.json?t=…`
+2. **Fallback local** : `/api/live.json?t=…` (serve local)
 
-Un suivi vraiment continu demanderait un bridge (PC → hébergeur). Pas construit ici — demander avant d’en faire un.
+Le PC pousse `api/live.json` sur `main` après chaque refresh `demo_state` — **pas besoin de republish** l’app pour mettre à jour les chiffres PAPER.
 
 ## Données
 
 - Source PC : `E:\artémis\bot-pc\logs\demo_state.json` (+ queue `demo.log`)
-- Payload servi : `api/live.json` (chiffres PAPER réels au snapshot, pas un faux sample)
-- UI : `index.html` poll `/api/live.json` toutes les ~1,5 s (utile en local ; en hébergé, le JSON est figé jusqu’au prochain republish)
+- Payload : `api/live.json` (PAPER only)
+- UI : `index.html`
 
 ## Rafraîchir les chiffres (PC)
 
@@ -24,8 +26,8 @@ Un suivi vraiment continu demanderait un bridge (PC → hébergeur). Pas constru
 python E:\artémis\ops-glass\refresh_live_from_demo_state.py
 ```
 
-Lecture seule. Ne démarre rien. Ne lit pas `.env`.
+Puis commit / push `api/live.json` vers `main`. Lecture seule. Ne démarre rien. Ne lit pas `.env`.
 
 ## Publish
 
-Ne pas `publish-app` depuis le worker PC self-hosted. Copier `index.html` + `api/live.json` (+ README) vers le repo cloud `kaliscla5/OPS-GLASS` puis republish depuis un run cloud sur ce repo.
+Ne pas `publish-app` depuis le worker PC self-hosted. Republish cloud seulement quand `index.html` / shell UI change — pas pour chaque snapshot PAPER.
