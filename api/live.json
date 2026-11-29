@@ -3,11 +3,11 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-29T21:51:54+01:00",
-  "ts": 1795985514.6108444,
+  "mtime": "2026-11-29T21:52:36+01:00",
+  "ts": 1795985556.6084585,
   "real_orders": "no",
   "phase9": "off",
-  "cap": "498.43 USD",
+  "cap": "498.85 USD",
   "sol": "6.9419 SOL",
   "sol_n": "6.9419",
   "spent": "20 USD (sans plafond)",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Scan: Pump.fun vus: 12, paires publiées: 12 (dont déjà en cache TTL: 12)",
-    "Scan: shared_scan age=2.7s seq=1905",
-    "Solde du compte: 6.9419 SOL (498.43 USD). Réserve de frais 0.05 SOL.",
-    "Coins pump.fun gardés: 2.",
-    "Achat refusé FUND: filtre paper (liq_low).",
-    "Achat refusé COALMAS: filtre paper (liq_low).",
-    "Symbiose IA: 0/2 paper (0×mise22).",
-    "Aucun memecoin pump.fun gardé pour une mise."
+    "Source: GeckoTerminal shared. Paires vues: 15.",
+    "Scan: gecko new_pools page 1: HTTP 200",
+    "Scan: Pump.fun vus: 15, paires publiées: 15 (dont déjà en cache TTL: 15)",
+    "Scan: shared_scan age=3.7s seq=1914",
+    "Solde du compte: 6.9419 SOL (498.85 USD). Réserve de frais 0.05 SOL.",
+    "Score obs SI: 50/100 (neutre).",
+    "Score obs SOLBRO: 42/100 (peu_actif).",
+    "Score obs Luthia: 32/100 (peu_actif)."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
