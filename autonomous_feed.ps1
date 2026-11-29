@@ -98,6 +98,14 @@ try {
     "commit", "-m", $msg
   )
   if ($cm.Code -ne 0) { throw "git commit failed: $($cm.Out)" }
+
+  # Rebase onto remote before push to survive concurrent ticks / one-off script commits
+  $null = Invoke-Git @("fetch", $Remote, $Branch)
+  $rb = Invoke-Git @("rebase", "$Remote/$Branch")
+  if ($rb.Code -ne 0) {
+    $null = Invoke-Git @("rebase", "--abort")
+    throw "git rebase failed: $($rb.Out)"
+  }
   $commitSha = (Invoke-Git @("rev-parse", "--short", "HEAD")).Out
 
   $push = Invoke-Git @("push", "-u", $Remote, $Branch)
