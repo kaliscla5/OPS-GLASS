@@ -3,8 +3,8 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-30T09:40:49+01:00",
-  "ts": 1796028049.0349116,
+  "mtime": "2026-11-30T09:41:48+01:00",
+  "ts": 1796028108.4597335,
   "real_orders": "no",
   "phase9": "off",
   "cap": "496.00 USD",
@@ -33,13 +33,13 @@
     }
   ],
   "journal": [
-    "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 495.65, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé).",
-    "Cycle démo 9940",
-    "Source: GeckoTerminal shared. Paires vues: 0.",
-    "Scan: gecko new_pools page 1: HTTP 429",
-    "Scan: gecko 429 backoff 4.7s",
-    "Scan: shared_scan age=5.1s seq=10165",
+    "Source: GeckoTerminal shared. Paires vues: 17.",
+    "Scan: gecko new_pools page 1: HTTP 200",
+    "Scan: Pump.fun vus: 17, paires publiées: 17 (dont déjà en cache TTL: 17)",
+    "Scan: shared_scan age=2.3s seq=10177",
     "Solde du compte: 6.9419 SOL (496.00 USD). Réserve de frais 0.05 SOL.",
+    "Score obs TOYOTA: 31/100 (peu_actif).",
+    "Score obs B1CH: 40/100 (peu_actif).",
     "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 495.65, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé)."
   ],
   "refresh": {
