@@ -3,11 +3,11 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-30T04:37:49+01:00",
-  "ts": 1796009869.8059716,
+  "mtime": "2026-11-30T04:38:50+01:00",
+  "ts": 1796009930.5615008,
   "real_orders": "no",
   "phase9": "off",
-  "cap": "497.67 USD",
+  "cap": "497.87 USD",
   "sol": "6.9419 SOL",
   "sol_n": "6.9419",
   "spent": "20 USD (sans plafond)",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Source: GeckoTerminal shared. Paires vues: 19.",
+    "Source: GeckoTerminal shared. Paires vues: 20.",
     "Scan: gecko new_pools page 1: HTTP 200",
-    "Scan: Pump.fun vus: 19, paires publiées: 19 (dont déjà en cache TTL: 19)",
-    "Scan: shared_scan age=3.3s seq=6636",
-    "Solde du compte: 6.9419 SOL (497.67 USD). Réserve de frais 0.05 SOL.",
-    "Score obs GrenCAT: 49/100 (peu_actif).",
-    "Score obs Rockstar: 55/100 (accumulation_possible).",
-    "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 493.98, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé)."
+    "Scan: Pump.fun vus: 20, paires publiées: 20 (dont déjà en cache TTL: 20)",
+    "Scan: shared_scan age=2.4s seq=6648",
+    "Solde du compte: 6.9419 SOL (497.87 USD). Réserve de frais 0.05 SOL.",
+    "Score obs Coinbase: 42/100 (neutre).",
+    "Score obs 1$: 73/100 (acceleration_acheteur).",
+    "Achat refusé: kill-switch capital (kill_session_dd) detail={'daily_pnl': 0.0, 'session_dd': 493.78, 'loss_streak': None}. Positions ouvertes gérées normalement (pas un spend-cap cumulé)."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
