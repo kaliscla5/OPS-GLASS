@@ -3,8 +3,8 @@
   "mode": "demo",
   "label": "PAPER live · pas réel",
   "source": "E:\\artémis\\bot-pc\\logs\\demo_state.json",
-  "mtime": "2026-11-30T08:44:46+01:00",
-  "ts": 1796024686.251421,
+  "mtime": "2026-11-30T08:45:44+01:00",
+  "ts": 1796024744.9388132,
   "real_orders": "no",
   "phase9": "off",
   "cap": "497.39 USD",
@@ -33,14 +33,14 @@
     }
   ],
   "journal": [
-    "Cycle démo 9348",
-    "Source: GeckoTerminal shared. Paires vues: 17.",
+    "Source: GeckoTerminal shared. Paires vues: 18.",
     "Scan: gecko new_pools page 1: HTTP 200",
-    "Scan: Pump.fun vus: 17, paires publiées: 17 (dont déjà en cache TTL: 17)",
-    "Scan: shared_scan age=1.6s seq=9514",
-    "Solde du compte: 6.9419 SOL (497.39 USD). Réserve de frais 0.05 SOL.",
-    "Score obs $Queen: 41/100 (peu_actif).",
-    "Score obs FN2: 31/100 (peu_actif)."
+    "Scan: Pump.fun vus: 18, paires publiées: 18 (dont déjà en cache TTL: 18)",
+    "Scan: shared_scan age=3.5s seq=9525",
+    "Solde du compte: 6.9419 SOL (496.83 USD). Réserve de frais 0.05 SOL.",
+    "Score obs UBTC: 46/100 (peu_actif).",
+    "Score obs ULTRA: 41/100 (peu_actif).",
+    "Score obs 孙宇晨: 70/100 (acceleration_acheteur)."
   ],
   "refresh": {
     "how": "Re-lire bot-pc/logs/demo_state.json (lecture seule) et réécrire ops-glass/api/live.json. Ne pas démarrer le bot. Ne pas lire .env.",
